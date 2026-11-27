@@ -1,0 +1,56 @@
+### 批量导入MD（将token、文件路径替换为本机实际值）
+POST http://localhost:8082/projects/batchImport
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=BatchMarkdownBoundary
+
+--BatchMarkdownBoundary
+Content-Disposition: form-data; name="files"; filename="first.md"
+Content-Type: text/markdown
+
+# 第一篇笔记
+
+第一篇正文
+--BatchMarkdownBoundary
+Content-Disposition: form-data; name="files"; filename="second.md"
+Content-Type: text/markdown
+
+# 第二篇笔记
+
+第二篇正文
+--BatchMarkdownBoundary--
+
+### 新增笔记
+POST http://localhost:8082/projects/new
+Authorization:Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMCIsImlhdCI6MTc5NTA3NDI1NywiZXhwIjoxNzk1MDc3ODU3fQ.x0Z-x2g_qYcp3olZMvNdn7PyDa6ycTQnaM5Y9aCH_1w
+Content-Type: application/json
+
+{
+  "title":"第一篇笔记",
+  "summary":"摘要",
+  "tags":["测试1","测试2"]
+}
+
+### 查询用户所有笔记
+POST http://localhost:8082/projects/getList
+Authorization:Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMCIsImlhdCI6MTc5NTA3OTA3MywiZXhwIjoxNzk1MDgyNjczfQ.RIOFfDKczLgsscb18mhGPZTfyTg8R-2m6y-RTCtkg0o
+Content-Type: application/json
+
+### 通过projectId查询笔记
+POST http://localhost:8082/projects/getProjectById
+Authorization:Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMCIsImlhdCI6MTc5NTE2MTg2NiwiZXhwIjoxNzk1MTY1NDY2fQ.XgyFT2B23IcytoaeziEome-rNkzLQKPaju7AEDVFYzw
+Content-Type: application/json
+
+{
+  "projectId": "b690ecee-fd49-46eb-8dd9-13f938d52ff8"
+
+}
+
+### 通过projectId查询笔记
+POST http://localhost:8082/projects/delete
+Authorization:Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMCIsImlhdCI6MTc5NTQxMDgwMSwiZXhwIjoxNzk1NDE0NDAxfQ.28RoZOsOvqkiogIzmflwW2aNXlHcWQOv4vg0Yfok3Dw
+Content-Type: application/json
+
+{
+  "projectId": "4436b002-5181-4912-9d31-3d045b1386fc"
+
+}

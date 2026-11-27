@@ -1,0 +1,28 @@
+### 登录接口
+POST http://localhost:8082/users/login
+Content-Type: application/json
+
+{
+  "username": "lihao123",
+  "password": "abc123456"
+}
+
+### 查询注解
+POST http://localhost:8082/projects/getTerms
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMCIsImlhdCI6MTc5NTUwMzYyNSwiZXhwIjoxNzk1NTA3MjI1fQ.BEc-4SzKzILQQdMWQhoYsVwX04J2KmxvR9T5iTPzpTQ
+
+{
+  "username": "lihao123",
+  "password": "abc123456"
+}
+
+### 增加修改注解
+POST http://localhost:8082/projects/editTerm
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMCIsImlhdCI6MTc5NTUwMzYyNSwiZXhwIjoxNzk1NTA3MjI1fQ.BEc-4SzKzILQQdMWQhoYsVwX04J2KmxvR9T5iTPzpTQ
+
+{
+  "username": "lihao123",
+  "password": "abc123456"
+}

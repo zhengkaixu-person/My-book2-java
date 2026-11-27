@@ -1,0 +1,44 @@
+### 登录接口
+POST http://localhost:8082/users/login
+Content-Type: application/json
+
+{
+  "username": "lihao123",
+  "password": "abc123456"
+}
+
+### 注册用户
+POST http://localhost:8082/users/addUser
+Content-Type:application/json
+
+{
+  "username": "lihao",
+  "password": "abc123456"
+}
+
+### 获取token
+GET http://localhost:8082/users/testToken
+Authorization:eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwiaWF0IjoxNzk0OTgxMDk1LCJleHAiOjE3OTQ5ODQ2OTV9.69rLYgCl8_8pZaz4QMN7u1PSLk7eaGsh-oH90keFxKY
+
+### 获取用户信息
+POST http://localhost:8082/users/getUser
+Authorization:Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMCIsImlhdCI6MTc5NTE0MDg5NCwiZXhwIjoxNzk1MTQ0NDk0fQ.NEk3ENQZ4Kjz_Ken4mwYoUqsrTslkuaJhEsDiqkm7B4
+
+### 验证用户名和恢复码
+POST http://localhost:8082/users/checkRecovery
+Content-Type: application/json
+
+{
+  "username":"lihao",
+  "recoveryCode":"QqnpNh1KY5mmytwb9nzgCDyWi97hGfmq"
+}
+
+### 修改用户密码
+POST http://localhost:8082/users/changePassword
+Content-Type: application/json
+
+{
+  "username":"lihao",
+  "recoveryCode":"QqnpNh1KY5mmytwb9nzgCDyWi97hGfmq",
+  "password":"abc654321"
+}

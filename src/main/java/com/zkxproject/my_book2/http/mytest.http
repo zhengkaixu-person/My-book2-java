@@ -1,0 +1,59 @@
+POST http://localhost:8082/users/login
+Content-Type: application/json
+
+{
+"username": "lihao123",
+"password": "abc123456"
+}
+
+### 注册用户
+POST http://localhost:8082/users/addUser
+Content-Type:application/json
+
+{
+  "username": "lihao",
+  "password": "abc123456"
+}
+
+### 获取token
+GET http://localhost:8082/users/testToken
+Authorization:eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwiaWF0IjoxNzk0OTgxMDk1LCJleHAiOjE3OTQ5ODQ2OTV9.69rLYgCl8_8pZaz4QMN7u1PSLk7eaGsh-oH90keFxKY
+
+### 获取用户信息
+POST http://localhost:8082/users/getUser
+Authorization:Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwiaWF0IjoxNzk0OTgxMTIxLCJleHAiOjE3OTQ5ODQ3MjF9.cJD-fZKt4LEPu7VNgjnEj0OCutvCPVTdGtuetmEbcCw
+
+### 验证用户名和恢复码
+POST http://localhost:8082/users/checkRecovery
+Content-Type: application/json
+
+{
+    "username":"lihao",
+    "recoveryCode":"QqnpNh1KY5mmytwb9nzgCDyWi97hGfmq"
+}
+
+### 修改用户密码
+POST http://localhost:8082/users/changePassword
+Content-Type: application/json
+
+{
+  "username":"lihao",
+  "recoveryCode":"QqnpNh1KY5mmytwb9nzgCDyWi97hGfmq",
+  "password":"abc654321"
+}
+
+### 新增笔记
+POST http://localhost:8082/projects/new
+Authorization:Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMCIsImlhdCI6MTc5NTA3NDI1NywiZXhwIjoxNzk1MDc3ODU3fQ.x0Z-x2g_qYcp3olZMvNdn7PyDa6ycTQnaM5Y9aCH_1w
+Content-Type: application/json
+
+{
+  "title":"第一篇笔记",
+  "summary":"摘要",
+  "tags":["测试1","测试2"]
+}
+
+### 查询用户所有笔记
+POST http://localhost:8082/projects/getList
+Authorization:Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMCIsImlhdCI6MTc5NTA3OTA3MywiZXhwIjoxNzk1MDgyNjczfQ.RIOFfDKczLgsscb18mhGPZTfyTg8R-2m6y-RTCtkg0o
+Content-Type: application/json
